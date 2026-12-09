@@ -1,0 +1,33 @@
+name: CI jarayoni
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: NodeJSni o'rnatish
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Dependencylarni o'rnatish
+        run: npm ci
+
+      - name: ESlintni ishga tushirish
+        run: npm run lint
+
+      - name: Build Project
+        run: npm run build
