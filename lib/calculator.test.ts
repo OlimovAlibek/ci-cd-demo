@@ -7,6 +7,6 @@ describe("Matematik funksiyalar", () => {
     })
 
     it("2 ta raqamni ayirish", () => {
-        expect(substract(5, 2)).toBe(2)
+        expect(substract(5, 3)).toBe(2)
     })
 })
